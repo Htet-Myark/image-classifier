@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Classifier</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Image Classifier</h1>
+            <p class="subtitle">Upload a photo. The model returns its best guesses from 1,000 ImageNet categories.</p>
+        </header>
+
+        <section class="upload-section">
+            <label for="file-input" class="drop-zone" id="dropZone">
+                <div class="drop-zone-content">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                    </svg>
+                    <p><strong>Click to upload</strong> or drag and drop</p>
+                    <p class="hint">JPG, PNG, WEBP, BMP &middot; max 10MB</p>
+                </div>
+                <input type="file" id="file-input" accept="image/*" hidden />
+            </label>
+        </section>
+
+        <section id="preview-section" class="hidden">
+            <div class="preview-wrapper">
+                <img id="preview" alt="Uploaded preview" />
+            </div>
+            <button id="reset-btn" class="ghost-btn">Try another image</button>
+        </section>
+
+        <section id="status" class="hidden">
+            <div class="spinner"></div>
+            <p>Classifying...</p>
+        </section>
+
+        <section id="results" class="hidden">
+            <h2>Predictions</h2>
+            <ol id="predictions-list"></ol>
+        </section>
+
+        <section id="error" class="hidden">
+            <p class="error-text" id="error-text"></p>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
